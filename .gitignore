@@ -1,0 +1,415 @@
+# ============================================================================
+# BikeShare Demand Planner - Git Ignore File
+# ============================================================================
+# This file specifies intentionally untracked files that Git should ignore.
+# Protects sensitive data, user data, and system-generated files.
+# ============================================================================
+
+# ============================================================================
+# SENSITIVE DATA - User Information & Runtime Data
+# ============================================================================
+
+# Database files - contain user forecasts and actual demand data
+application/data/*.db
+application/data/*.sqlite
+application/data/*.sqlite3
+*.db
+*.sqlite
+*.sqlite3
+
+# User-generated forecasts and predictions
+predictions/*.csv
+predictions/*.json
+predictions/*.pkl
+
+# Trained model files (can be large and may contain sensitive patterns)
+models/*.pkl
+models/*.joblib
+models/*.h5
+models/*.pt
+models/*.pth
+models/*.ckpt
+
+# Model metadata with potential user info
+models/*_metadata.json
+
+# Evaluation results that may reveal user patterns
+results/*.csv
+results/*.json
+
+# SHAP explanations (may contain user-specific analysis)
+explainability/*.npy
+explainability/*.csv
+
+# ============================================================================
+# PYTHON - Bytecode, Cache, and Virtual Environments
+# ============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff (if applicable in future):
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff (if applicable):
+instance/
+.webassets-cache
+
+# Scrapy stuff (if applicable):
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# pdm
+.pdm.toml
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# ============================================================================
+# STREAMLIT - Application Cache and Session Data
+# ============================================================================
+
+# Streamlit cache
+.streamlit/
+*.streamlit/
+
+# Session state files (if any)
+sessions/
+session_state/
+
+# ============================================================================
+# IDE & EDITOR FILES
+# ============================================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# NetBeans
+nbproject/
+
+# ============================================================================
+# OPERATING SYSTEM FILES
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================================================
+# DATA FILES - Potentially Sensitive User Data
+# ============================================================================
+
+# CSV files in data directory (may contain user data)
+data/*.csv
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*.save
+
+# Compressed archives (may contain sensitive data)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Excel files (may contain user analysis)
+*.xlsx
+*.xls
+
+# ============================================================================
+# LOGS AND TEMPORARY FILES
+# ============================================================================
+
+# Log files
+*.log
+logs/
+*.log.*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Lock files
+*.lock
+
+# PID files
+*.pid
+
+# ============================================================================
+# SECURITY & CREDENTIALS
+# ============================================================================
+
+# API keys and secrets
+.env.local
+.env.*.local
+secrets.json
+credentials.json
+*.pem
+*.key
+*.cert
+*.crt
+
+# AWS credentials
+.aws/
+
+# Google Cloud credentials
+*-credentials.json
+service-account*.json
+
+# ============================================================================
+# PROJECT SPECIFIC - BikeShare Application
+# ============================================================================
+
+# Test scripts (may contain sensitive test data)
+test_*.py
+*_test.py
+TEST_*.py
+
+# Fix scripts (temporary development files)
+fix_*.py
+
+# User uploaded weather data
+application/data/weather_*.csv
+application/data/user_*.csv
+
+# Exported reports (may contain sensitive analysis)
+exports/
+downloads/
+reports/
+
+# Configuration with user settings
+config.local.json
+settings.local.json
+
+# ============================================================================
+# KEEP THESE FILES (Negation Patterns)
+# ============================================================================
+
+# Keep the sample data for initial training
+!data/hour.csv
+
+# Keep example configuration files
+!config.example.json
+!settings.example.json
+
+# Keep model configuration (not the trained models)
+!models/best_seasonal_config.json
+
+# Keep README and documentation
+!README.md
+!docs/*.md
+
+# Keep requirements
+!requirements.txt
+!requirements-dev.txt
+
+# ============================================================================
+# NOTES
+# ============================================================================
+# 
+# This .gitignore protects:
+# - User forecasts and actual demand data (databases)
+# - Trained model files (can be regenerated)
+# - Personal analysis and exports
+# - API keys and credentials
+# - System cache and temporary files
+#
+# Public data included in repo:
+# - Original Capital Bikeshare dataset (data/hour.csv)
+# - Application source code
+# - Configuration templates
+# - Documentation
+#
+# To reset ignored files already tracked:
+# git rm -r --cached .
+# git add .
+# git commit -m "Apply .gitignore"
+#
+# ============================================================================

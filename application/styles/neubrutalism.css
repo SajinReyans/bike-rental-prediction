@@ -1,0 +1,922 @@
+/* ============================================================================
+   NEUBRUTALISM DESIGN SYSTEM - BikeShare Demand Planner
+   ============================================================================ */
+
+/* Import Space Grotesk font */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
+
+/* ============================================================================
+   COLOR PALETTE & DESIGN TOKENS
+   ============================================================================ */
+:root {
+    /* Base Colors */
+    --nb-yellow: #FFEB3B;
+    --nb-red: #FF5252;
+    --nb-blue: #2196F3;
+    --nb-black: #000000;
+    --nb-green: #4CAF50;
+    --nb-orange: #FF9800;
+    --nb-paper: #FFFBEB;
+    --nb-white: #FFFFFF;
+    
+    /* Semantic Text Colors */
+    --nb-text-primary: #000000;
+    --nb-text-on-dark: #FFFFFF;
+    --nb-text-secondary: #404040;
+    --nb-surface: #FFFFFF;
+    --nb-border: #000000;
+    
+    /* Spacing */
+    --nb-space-xs: 4px;
+    --nb-space-sm: 8px;
+    --nb-space-md: 16px;
+    --nb-space-lg: 24px;
+    --nb-space-xl: 32px;
+    --nb-space-xxl: 48px;
+    
+    /* Borders */
+    --nb-border-width: 4px;
+    --nb-border-color: var(--nb-black);
+    
+    /* Shadows */
+    --nb-shadow-sm: 4px 4px 0 var(--nb-black);
+    --nb-shadow-md: 6px 6px 0 var(--nb-black);
+    --nb-shadow-lg: 8px 8px 0 var(--nb-black);
+    
+    /* Typography */
+    --nb-font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --nb-font-mono: 'Courier New', monospace;
+}
+
+/* ============================================================================
+   GLOBAL OVERRIDES
+   ============================================================================ */
+
+/* Override Streamlit defaults */
+.stApp {
+    background-color: var(--nb-paper) !important;
+}
+
+body {
+    font-family: var(--nb-font-family) !important;
+    background-color: var(--nb-paper) !important;
+    color: var(--nb-text-primary) !important;
+}
+
+header[data-testid="stHeader"] {
+    background-color: var(--nb-paper) !important;
+}
+
+/* Main content area */
+.main .block-container {
+    padding-top: var(--nb-space-xl);
+    padding-bottom: var(--nb-space-xxl);
+}
+
+/* ============================================================================
+   TYPOGRAPHY
+   ============================================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--nb-font-family) !important;
+    font-weight: 700 !important;
+    color: var(--nb-text-primary) !important;
+}
+
+h1 {
+    font-size: 48px !important;
+    line-height: 1.2 !important;
+    margin-bottom: var(--nb-space-lg) !important;
+}
+
+h2 {
+    font-size: 36px !important;
+    line-height: 1.3 !important;
+    margin-bottom: var(--nb-space-md) !important;
+}
+
+h3 {
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+    margin-bottom: var(--nb-space-sm) !important;
+}
+
+p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* ============================================================================
+   MODEL CARDS
+   ============================================================================ */
+
+.model-card {
+    background-color: var(--nb-white);
+    border: var(--nb-border-width) solid var(--nb-border-color);
+    box-shadow: var(--nb-shadow-lg);
+    padding: var(--nb-space-lg);
+    margin-bottom: var(--nb-space-md);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    border-radius: 0 !important;
+}
+
+.model-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 var(--nb-black);
+}
+
+.model-card.selected {
+    background-color: var(--nb-yellow);
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0 var(--nb-black);
+}
+
+.model-card-header {
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: var(--nb-space-sm);
+    color: var(--nb-text-primary);
+}
+
+.model-card-category {
+    background-color: var(--nb-black);
+    color: var(--nb-text-on-dark);
+    padding: var(--nb-space-xs) var(--nb-space-sm);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: var(--nb-space-md);
+}
+
+.model-card-description {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: var(--nb-space-md);
+    color: var(--nb-text-primary);
+}
+
+.model-card-metrics {
+    display: flex;
+    gap: var(--nb-space-md);
+    flex-wrap: wrap;
+}
+
+.model-metric {
+    flex: 1;
+    min-width: 100px;
+}
+
+.model-metric-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    color: var(--nb-text-secondary);
+}
+
+.model-metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--nb-text-primary);
+}
+
+/* ============================================================================
+   BUTTONS
+   ============================================================================ */
+
+/* Primary button */
+.stButton > button,
+.stFormSubmitButton > button,
+button[kind="primary"],
+button[kind="secondary"] {
+    background-color: var(--nb-black) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: var(--nb-space-md) var(--nb-space-xl) !important;
+    font-family: var(--nb-font-family) !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    box-shadow: var(--nb-shadow-md) !important;
+    transition: all 0.1s ease !important;
+    border-radius: 0 !important;
+    width: 100%;
+}
+
+/* Ensure ALL text inside buttons is white */
+.stButton > button *,
+.stFormSubmitButton > button *,
+button[kind="primary"] *,
+button[kind="secondary"] * {
+    color: #FFFFFF !important;
+}
+
+/* Specifically target paragraph elements inside buttons */
+.stButton > button p,
+.stFormSubmitButton > button p,
+button[kind="primary"] p,
+button[kind="secondary"] p,
+.stButton > button span,
+.stFormSubmitButton > button span,
+button[kind="primary"] span,
+button[kind="secondary"] span,
+.stButton > button div,
+.stFormSubmitButton > button div,
+button[kind="primary"] div,
+button[kind="secondary"] div {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover,
+button[kind="primary"]:hover,
+button[kind="secondary"]:hover {
+    color: #FFFFFF !important;
+    background-color: var(--nb-black) !important;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 8px 8px 0 var(--nb-blue) !important;
+}
+
+.stButton > button:hover *,
+.stFormSubmitButton > button:hover *,
+button[kind="primary"]:hover *,
+button[kind="secondary"]:hover * {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:hover p,
+.stFormSubmitButton > button:hover p,
+button[kind="primary"]:hover p,
+button[kind="secondary"]:hover p,
+.stButton > button:hover span,
+.stFormSubmitButton > button:hover span,
+button[kind="primary"]:hover span,
+button[kind="secondary"]:hover span,
+.stButton > button:hover div,
+.stFormSubmitButton > button:hover div,
+button[kind="primary"]:hover div,
+button[kind="secondary"]:hover div {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:active,
+.stFormSubmitButton > button:active,
+button[kind="primary"]:active,
+button[kind="secondary"]:active {
+    color: #FFFFFF !important;
+    background-color: var(--nb-black) !important;
+    transform: translate(2px, 2px) !important;
+    box-shadow: 2px 2px 0 var(--nb-blue) !important;
+}
+
+.stButton > button:active *,
+.stFormSubmitButton > button:active *,
+button[kind="primary"]:active *,
+button[kind="secondary"]:active * {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:active p,
+.stFormSubmitButton > button:active p,
+button[kind="primary"]:active p,
+button[kind="secondary"]:active p,
+.stButton > button:active span,
+.stFormSubmitButton > button:active span,
+button[kind="primary"]:active span,
+button[kind="secondary"]:active span,
+.stButton > button:active div,
+.stFormSubmitButton > button:active div,
+button[kind="primary"]:active div,
+button[kind="secondary"]:active div {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:focus,
+.stFormSubmitButton > button:focus,
+button[kind="primary"]:focus,
+button[kind="secondary"]:focus {
+    color: #FFFFFF !important;
+    background-color: var(--nb-black) !important;
+}
+
+.stButton > button:focus *,
+.stFormSubmitButton > button:focus *,
+button[kind="primary"]:focus *,
+button[kind="secondary"]:focus * {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:focus p,
+.stFormSubmitButton > button:focus p,
+button[kind="primary"]:focus p,
+button[kind="secondary"]:focus p,
+.stButton > button:focus span,
+.stFormSubmitButton > button:focus span,
+button[kind="primary"]:focus span,
+button[kind="secondary"]:focus span,
+.stButton > button:focus div,
+.stFormSubmitButton > button:focus div,
+button[kind="primary"]:focus div,
+button[kind="secondary"]:focus div {
+    color: #FFFFFF !important;
+}
+
+/* Download button */
+.stDownloadButton > button {
+    background-color: var(--nb-green) !important;
+    color: var(--nb-text-primary) !important;
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    padding: var(--nb-space-md) var(--nb-space-xl) !important;
+    font-family: var(--nb-font-family) !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    text-transform: uppercase !important;
+    box-shadow: var(--nb-shadow-sm) !important;
+    border-radius: 0 !important;
+}
+
+.stDownloadButton > button:hover {
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 6px 6px 0 var(--nb-black) !important;
+}
+
+/* ============================================================================
+   METRIC CARDS
+   ============================================================================ */
+
+[data-testid="stMetricValue"] {
+    font-size: 36px !important;
+    font-weight: 700 !important;
+    color: var(--nb-text-primary) !important;
+    font-family: var(--nb-font-mono) !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    color: var(--nb-text-primary) !important;
+}
+
+[data-testid="stMetricDelta"] {
+    color: var(--nb-text-secondary) !important;
+}
+
+.metric-container {
+    background-color: var(--nb-yellow);
+    border: var(--nb-border-width) solid var(--nb-black);
+    box-shadow: var(--nb-shadow-md);
+    padding: var(--nb-space-lg);
+}
+
+/* ============================================================================
+   INPUT FIELDS
+   ============================================================================ */
+
+/* Text inputs */
+.stTextInput > div > div > input {
+    background-color: var(--nb-white) !important;
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    padding: var(--nb-space-md) !important;
+    font-family: var(--nb-font-family) !important;
+    font-size: 16px !important;
+    border-radius: 0 !important;
+    color: var(--nb-text-primary) !important;
+}
+
+.stTextInput > div > div > input::placeholder {
+    color: var(--nb-text-secondary) !important;
+    opacity: 0.7 !important;
+}
+
+.stTextInput > div > div > input:focus {
+    outline: none !important;
+    border-color: var(--nb-blue) !important;
+    box-shadow: 0 0 0 2px var(--nb-blue) !important;
+}
+
+/* Number inputs */
+.stNumberInput > div > div > input {
+    background-color: var(--nb-white) !important;
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    padding: var(--nb-space-md) !important;
+    font-family: var(--nb-font-mono) !important;
+    font-size: 16px !important;
+    border-radius: 0 !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* Date input */
+.stDateInput > div > div > input {
+    background-color: var(--nb-white) !important;
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    padding: var(--nb-space-md) !important;
+    font-family: var(--nb-font-family) !important;
+    border-radius: 0 !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* Selectbox */
+.stSelectbox > div > div {
+    background-color: var(--nb-white) !important;
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    border-radius: 0 !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* Radio buttons */
+.stRadio > div {
+    background-color: var(--nb-white);
+    border: var(--nb-border-width) solid var(--nb-black);
+    padding: var(--nb-space-md);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+.stRadio > div > label {
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* Checkbox */
+.stCheckbox > label {
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* Input labels */
+label[data-testid="stWidgetLabel"] {
+    color: var(--nb-text-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* ============================================================================
+   TABLES
+   ============================================================================ */
+
+[data-testid="stDataFrame"] {
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    border-radius: 0 !important;
+}
+
+/* Table headers */
+thead tr th {
+    background-color: var(--nb-black) !important;
+    color: var(--nb-text-on-dark) !important;
+    padding: var(--nb-space-md) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    font-size: 12px !important;
+    border: none !important;
+}
+
+/* Table cells */
+tbody tr td {
+    background-color: var(--nb-white) !important;
+    padding: var(--nb-space-md) !important;
+    border-top: 2px solid var(--nb-black) !important;
+    font-family: var(--nb-font-mono) !important;
+    color: var(--nb-text-primary) !important;
+}
+
+tbody tr:nth-child(even) td {
+    background-color: var(--nb-paper) !important;
+}
+
+/* ============================================================================
+   ALERTS & INFO BOXES
+   ============================================================================ */
+
+.stAlert {
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    padding: var(--nb-space-lg) !important;
+    box-shadow: var(--nb-shadow-sm) !important;
+    border-radius: 0 !important;
+    font-weight: 400 !important;
+    color: var(--nb-text-primary) !important;
+}
+
+[data-baseweb="notification"] {
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    border-radius: 0 !important;
+    box-shadow: var(--nb-shadow-sm) !important;
+}
+
+/* Info - Blue background, black text */
+.stAlert[data-baseweb="notification"][kind="info"] {
+    background-color: var(--nb-blue) !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* Success - Green background, black text */
+.stAlert[data-baseweb="notification"][kind="success"] {
+    background-color: var(--nb-green) !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* Warning - Orange background, black text */
+.stAlert[data-baseweb="notification"][kind="warning"] {
+    background-color: var(--nb-orange) !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* Error - Red background, black text */
+.stAlert[data-baseweb="notification"][kind="error"] {
+    background-color: var(--nb-red) !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* ============================================================================
+   SIDEBAR
+   ============================================================================ */
+
+[data-testid="stSidebar"] {
+    background-color: var(--nb-white) !important;
+    border-right: var(--nb-border-width) solid var(--nb-black) !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4,
+[data-testid="stSidebar"] h5,
+[data-testid="stSidebar"] h6 {
+    color: var(--nb-text-primary) !important;
+}
+
+[data-testid="stSidebar"] p {
+    color: var(--nb-text-primary) !important;
+}
+
+[data-testid="stSidebar"] .stMarkdown {
+    color: var(--nb-text-primary) !important;
+}
+
+[data-testid="stSidebar"] strong {
+    color: var(--nb-text-primary) !important;
+}
+
+[data-testid="stSidebar"] a {
+    color: var(--nb-text-primary) !important;
+    text-decoration: underline !important;
+}
+
+[data-testid="stSidebar"] a:hover {
+    color: var(--nb-blue) !important;
+}
+
+/* Sidebar navigation links */
+.css-1544g2n {
+    padding: var(--nb-space-md) !important;
+}
+
+/* ============================================================================
+   CAPTIONS AND SECONDARY TEXT
+   ============================================================================ */
+
+.stCaption,
+[data-testid="stCaptionContainer"],
+small {
+    color: var(--nb-text-secondary) !important;
+    font-size: 14px !important;
+}
+
+/* ============================================================================
+   MARKDOWN CONTENT
+   ============================================================================ */
+
+[data-testid="stMarkdownContainer"] {
+    color: var(--nb-text-primary) !important;
+}
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: var(--nb-text-primary) !important;
+}
+
+[data-testid="stMarkdownContainer"] strong,
+[data-testid="stMarkdownContainer"] em {
+    color: inherit !important;
+}
+
+[data-testid="stMarkdownContainer"] code {
+    background-color: var(--nb-paper) !important;
+    color: var(--nb-text-primary) !important;
+    padding: 2px 6px !important;
+    border: 1px solid var(--nb-black) !important;
+    border-radius: 0 !important;
+}
+
+/* ============================================================================
+   PROGRESS BAR
+   ============================================================================ */
+
+.nb-progress {
+    display: flex;
+    gap: var(--nb-space-sm);
+    margin-bottom: var(--nb-space-xl);
+    padding: var(--nb-space-md);
+    background-color: var(--nb-white);
+    border: var(--nb-border-width) solid var(--nb-black);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+.nb-progress-step {
+    flex: 1;
+    height: 12px;
+    background-color: var(--nb-white);
+    border: 2px solid var(--nb-black);
+    position: relative;
+}
+
+.nb-progress-step.complete {
+    background-color: var(--nb-green);
+}
+
+.nb-progress-step.current {
+    background-color: var(--nb-yellow);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.nb-progress-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-top: var(--nb-space-xs);
+    text-align: center;
+    color: var(--nb-text-primary);
+}
+
+/* ============================================================================
+   WEATHER CARDS
+   ============================================================================ */
+
+.weather-card {
+    background-color: var(--nb-blue);
+    border: var(--nb-border-width) solid var(--nb-black);
+    box-shadow: var(--nb-shadow-md);
+    padding: var(--nb-space-lg);
+    color: var(--nb-text-primary);
+}
+
+.weather-icon {
+    font-size: 48px;
+    margin-bottom: var(--nb-space-sm);
+}
+
+.weather-temp {
+    font-size: 36px;
+    font-weight: 700;
+    font-family: var(--nb-font-mono);
+    color: var(--nb-text-primary);
+}
+
+.weather-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--nb-text-primary);
+}
+
+/* ============================================================================
+   CHARTS & VISUALIZATIONS
+   ============================================================================ */
+
+/* Plotly chart container */
+.js-plotly-plot {
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    box-shadow: var(--nb-shadow-md) !important;
+    background-color: var(--nb-white) !important;
+}
+
+/* Chart text should be black for visibility */
+.js-plotly-plot .plotly text {
+    fill: var(--nb-text-primary) !important;
+}
+
+/* ============================================================================
+   EXPANDER
+   ============================================================================ */
+
+[data-testid="stExpander"] {
+    border: var(--nb-border-width) solid var(--nb-black) !important;
+    border-radius: 0 !important;
+    background-color: var(--nb-white) !important;
+    box-shadow: var(--nb-shadow-sm) !important;
+}
+
+[data-testid="stExpander"] summary {
+    font-weight: 700 !important;
+    padding: var(--nb-space-md) !important;
+    background-color: var(--nb-paper) !important;
+    color: var(--nb-text-primary) !important;
+}
+
+[data-testid="stExpander"] [data-testid="stMarkdownContainer"] {
+    color: var(--nb-text-primary) !important;
+}
+
+/* ============================================================================
+   TABS
+   ============================================================================ */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: var(--nb-space-sm);
+    background-color: var(--nb-white);
+    border: var(--nb-border-width) solid var(--nb-black);
+    padding: var(--nb-space-sm);
+}
+
+.stTabs [data-baseweb="tab"] {
+    background-color: var(--nb-white);
+    border: 2px solid var(--nb-black);
+    padding: var(--nb-space-md);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    border-radius: 0 !important;
+    color: var(--nb-text-primary) !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    background-color: var(--nb-paper) !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: var(--nb-yellow) !important;
+    color: var(--nb-text-primary) !important;
+}
+
+/* ============================================================================
+   SPINNER
+   ============================================================================ */
+
+.stSpinner > div {
+    border-color: var(--nb-black) !important;
+    border-right-color: var(--nb-yellow) !important;
+}
+
+/* ============================================================================
+   DISABLED AND READONLY STATES
+   ============================================================================ */
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background-color: var(--nb-paper) !important;
+    color: var(--nb-text-secondary) !important;
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+}
+
+button:disabled,
+.stButton > button:disabled,
+.stFormSubmitButton > button:disabled {
+    background-color: var(--nb-text-secondary) !important;
+    color: #FFFFFF !important;
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+button:disabled *,
+.stButton > button:disabled *,
+.stFormSubmitButton > button:disabled * {
+    color: #FFFFFF !important;
+}
+
+button:disabled p,
+.stButton > button:disabled p,
+.stFormSubmitButton > button:disabled p,
+button:disabled span,
+.stButton > button:disabled span,
+.stFormSubmitButton > button:disabled span,
+button:disabled div,
+.stButton > button:disabled div,
+.stFormSubmitButton > button:disabled div {
+    color: #FFFFFF !important;
+}
+
+/* ============================================================================
+   ACCESSIBILITY
+   ============================================================================ */
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+    outline: 4px solid var(--nb-blue) !important;
+    outline-offset: 2px !important;
+}
+
+/* Skip to main content link */
+.skip-to-main {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--nb-black);
+    color: var(--nb-text-on-dark);
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-to-main:focus {
+    top: 0;
+}
+
+/* ============================================================================
+   MOBILE RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 32px !important;
+    }
+    
+    h2 {
+        font-size: 24px !important;
+    }
+    
+    .model-card {
+        padding: var(--nb-space-md);
+    }
+    
+    .model-card-header {
+        font-size: 20px;
+    }
+    
+    .model-metric-value {
+        font-size: 18px;
+    }
+    
+    [data-testid="stMetricValue"] {
+        font-size: 24px !important;
+    }
+    
+    .stButton > button {
+        width: 100% !important;
+        padding: var(--nb-space-lg) !important;
+    }
+    
+    .model-card-metrics {
+        flex-direction: column;
+    }
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+.nb-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nb-text-center {
+    text-align: center;
+}
+
+.nb-text-primary {
+    color: var(--nb-text-primary) !important;
+}
+
+.nb-text-secondary {
+    color: var(--nb-text-secondary) !important;
+}
+
+.nb-text-on-dark {
+    color: var(--nb-text-on-dark) !important;
+}
+
+.nb-mb-sm { margin-bottom: var(--nb-space-sm); }
+.nb-mb-md { margin-bottom: var(--nb-space-md); }
+.nb-mb-lg { margin-bottom: var(--nb-space-lg); }
+.nb-mb-xl { margin-bottom: var(--nb-space-xl); }
+
+.nb-mt-sm { margin-top: var(--nb-space-sm); }
+.nb-mt-md { margin-top: var(--nb-space-md); }
+.nb-mt-lg { margin-top: var(--nb-space-lg); }
+.nb-mt-xl { margin-top: var(--nb-space-xl); }
